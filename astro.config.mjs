@@ -50,7 +50,13 @@ export default defineConfig({
               ],
             },
             { slug: 'projetos/lmht', label: 'LMHT' },
-            { slug: 'projetos/foles', label: 'FolEs' },
+            {
+              label: 'FolEs',
+              items: [
+                { slug: 'projetos/foles', label: 'Visão geral' },
+                { slug: 'projetos/foles/modificadores', label: 'Modificadores' },
+              ],
+            },
             { slug: 'projetos/lincones', label: 'LinConEs' },
           ],
         },

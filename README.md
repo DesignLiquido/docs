@@ -18,10 +18,11 @@ npm run preview
 
 ## Conteúdo da Wiki de Delégua
 
-As páginas da Wiki estão em `src/content/docs/projetos/delegua/`. Para importá-las novamente de um clone local da Wiki, execute:
+As páginas das Wikis estão nas pastas de cada projeto em `src/content/docs/projetos/`. Para importar páginas de um clone local de uma Wiki, execute:
 
 ```sh
-python scripts/import_delegua_wiki.py D:\Delegua\delegua.wiki
+python scripts/import_wiki.py D:\Delegua\delegua.wiki delegua delegua Delégua
+python scripts/import_wiki.py D:\Delegua\FolEs.wiki foles FolEs FolEs --merge-prefix Modificador- --catalog-source D:\Delegua\FolEs\fontes\modificadores
 ```
 
 ## GitHub Pages
