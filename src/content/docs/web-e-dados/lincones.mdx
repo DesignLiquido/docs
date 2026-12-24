@@ -1,0 +1,36 @@
+---
+title: LinConEs (Consultas em Português)
+description: Escreva consultas SQL em português com LinConEs e veja o resultado da tabela e o SQL ANSI gerado.
+---
+
+import Playground from '../../../components/Playground';
+
+**LinConEs** (*Linguagem de Consulta Estruturada*) permite consultar e manipular bancos de dados relacionais em português usando `@designliquido/lincones-js`.
+
+Neste tutorial, você executa consultas contra tabelas pré-carregadas em memória (`usuarios` e `produtos`) e pode comparar a **Tabela** resultante com o **SQL ANSI** gerado:
+
+<Playground
+  client:only="react"
+  titulo="Consultando usuários com LinConEs"
+  linguagem="lincones"
+  altura={160}
+  executarAoCarregar={true}
+  codigoInicial={`SELECIONAR nome, email, idade DE usuarios ONDE idade >= 25`}
+/>
+
+## Inserindo e consultando registros
+
+Você também pode encadear comandos `CRIAR TABELA`, `INSERIR`, `ATUALIZAR` e `SELECIONAR`:
+
+<Playground
+  client:only="react"
+  titulo="Inserção e consulta em produtos"
+  linguagem="lincones"
+  altura={200}
+  codigoInicial={`INSERIR EM produtos (nome, preco, estoque) VALORES ('Teclado', 199.90, 12);
+SELECIONAR * DE produtos ORDENAR POR preco DESC`}
+/>
+
+## Playground Web dedicado
+
+Você também pode experimentar o LinConEs com persistência via IndexedDB no [playground Web oficial do LinConEs](https://designliquido.github.io/lincones-demo-web/).

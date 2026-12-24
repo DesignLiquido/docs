@@ -1,0 +1,67 @@
+---
+title: FolEs (Folhas de Estilo)
+description: Estilize documentos LMHT e HTML em português com FolEs e veja o CSS gerado ao vivo.
+---
+
+import Playground from '../../../components/Playground';
+
+export const exemploFolesBasico = `lmht {
+  tamanho-fonte: 16px;
+  cor-fundo: #f8fafc;
+}
+
+h1 {
+  cor: #0f172a;
+}
+
+.destaque {
+  cor: #1d4ed8;
+  tamanho-fonte: 18px;
+}
+
+#acao {
+  cor-fundo: #2563eb;
+  cor: #ffffff;
+  borda: nenhum;
+}`;
+
+export const exemploFolesCartao = `.cartao {
+  cor-fundo: #eef2ff;
+  cor: #1e1b4b;
+  margem: 16px;
+}`;
+
+export const exemploLmhtCartao = `<lmht>
+  <corpo>
+    <div class="cartao">
+      <h2>Cartão Design Líquido</h2>
+      <p>Estilizado com FolEs no navegador.</p>
+    </div>
+  </corpo>
+</lmht>`;
+
+**FolEs** é uma linguagem de folhas de estilo em português inspirada em CSS e SASS. O compilador `@designliquido/foles` traduz seletores e modificadores em português (como `cor`, `tamanho-fonte`, `cor-fundo`, `margem`, `espacamento-interno`) para CSS padrão.
+
+No exemplo abaixo, o FolEs é compilado e aplicado ao vivo a um documento LMHT de demonstração. Alterne entre **Visualização** e **CSS Gerado**:
+
+<Playground
+  client:only="react"
+  titulo="Estilizando LMHT com FolEs"
+  linguagem="foles"
+  altura={280}
+  executarAoCarregar={true}
+  codigoInicial={exemploFolesBasico}
+/>
+
+## Combinando FolEs com LMHT personalizado
+
+Você pode testar seletores por tag, classe (`.classe`) e identificador (`#id`) usando propriedades em português:
+
+<Playground
+  client:only="react"
+  titulo="Cartão estilizado em FolEs"
+  linguagem="foles"
+  altura={240}
+  codigoAuxiliar={exemploLmhtCartao}
+  codigoInicial={exemploFolesCartao}
+/>

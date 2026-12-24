@@ -1,0 +1,61 @@
+---
+title: "4. Laços de Repetição"
+description: "Repita blocos de código com para, para cada, enquanto e fazer...enquanto."
+---
+
+import Playground from '../../../components/Playground';
+
+export const exemploPara = `para (var i = 1; i <= 5; i++) {
+  escreva("Passo " + texto(i))
+}`;
+
+export const exemploParaCada = `var linguagens = ["Delégua", "LMHT", "FolEs", "LinConEs"]
+
+para cada item em linguagens {
+  escreva("Projeto: " + item)
+}`;
+
+export const exemploEnquanto = `var contador = 0
+
+enquanto contador < 5 {
+  contador++
+  se (contador == 3) {
+    continua
+  }
+
+  escreva("Contador: " + texto(contador))
+}`;
+
+## Laço `para`
+
+Ideal quando você sabe quantas vezes deseja repetir um bloco:
+
+<Playground
+  client:only="react"
+  titulo="Laço para clássico"
+  linguagem="delegua"
+  executarAoCarregar={true}
+  codigoInicial={exemploPara}
+/>
+
+## Laço `para cada`
+
+Percorre diretamente os elementos de um vetor:
+
+<Playground
+  client:only="react"
+  titulo="Laço para cada"
+  linguagem="delegua"
+  codigoInicial={exemploParaCada}
+/>
+
+## Laços `enquanto` e `fazer ... enquanto`
+
+Use `enquanto` quando a repetição depende de uma condição, ou `fazer ... enquanto` para garantir pelo menos uma execução:
+
+<Playground
+  client:only="react"
+  titulo="Enquanto e controle de fluxo"
+  linguagem="delegua"
+  codigoInicial={exemploEnquanto}
+/>

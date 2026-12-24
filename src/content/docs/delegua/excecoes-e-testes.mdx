@@ -1,0 +1,115 @@
+---
+title: "8. Exceções, Recursos e Asserções"
+description: "Trate erros com tente/pegue, gerencie recursos com tendo...como e escreva testes com o módulo testes."
+---
+
+import Playground from '../../../components/Playground';
+
+export const exemploExcecoes = `funcao dividir(a, b) {
+  se b == 0 {
+    falhar "Divisão por zero não é permitida!"
+  }
+  retorna a / b
+}
+
+tente {
+  escreva(dividir(10, 0))
+} pegue (erro) {
+  escreva("Erro capturado: " + texto(erro))
+} finalmente {
+  escreva("Bloco finalmente executado.")
+}`;
+
+export const exemploTestes = `importar { afirmar, antesDeCada, grupo, lancarErro, teste } de "testes"
+
+funcao somar(a, b) {
+  retorna a + b
+}
+
+funcao dividir(a, b) {
+  se b == 0 {
+    lancarErro("divisão por zero")
+  }
+  retorna a / b
+}
+
+grupo("Operações matemáticas", funcao() {
+  var base = 0
+
+  antesDeCada(funcao() {
+    base = 10
+  })
+
+  teste("soma dois números", funcao() {
+    afirmar.igual(4, somar(2, 2))
+    afirmar.diferente(5, somar(2, 2))
+    afirmar.verdadeiro(somar(base, 5) == 15)
+    afirmar.falso(somar(1, 1) > 10)
+  })
+
+  teste("dividir por zero lança erro", funcao() {
+    afirmar.erro(funcao() {
+      dividir(10, 0)
+    })
+  })
+})`;
+
+export const exemploTendoComo = `classe Conexao {
+  nome: texto
+
+  construtor(nome: texto) {
+    isto.nome = nome
+    escreva("Abrindo conexão: " + isto.nome)
+  }
+
+  consultar() {
+    escreva("Consultando dados em " + isto.nome)
+  }
+
+  fechar() {
+    escreva("Conexão fechada automaticamente: " + isto.nome)
+  }
+}
+
+tendo Conexao("banco_principal") como conn {
+  conn.consultar()
+}`;
+
+## Tratamento de exceções (`tente` / `pegue` / `finalmente`)
+
+Use `falhar` para lançar uma exceção e `tente ... pegue ... finalmente` para capturá-la sem interromper o programa:
+
+<Playground
+  client:only="react"
+  titulo="Capturando exceções"
+  linguagem="delegua"
+  executarAoCarregar={true}
+  codigoInicial={exemploExcecoes}
+/>
+
+## Testes unitários com o módulo `testes` (`delegua-testes`)
+
+Delégua possui suporte nativo a testes unitários por meio do módulo `"testes"` (base da solução `delegua-testes` para execução de suítes em linha de comando e no editor):
+
+- **Organização:** `grupo(nome, funcao)` e `teste(nome, funcao)`, além de `teste.pular`, `teste.apenas`, `grupo.pular` e `grupo.apenas`.
+- **Ciclo de vida:** `antesDeTodos`, `antesDeCada`, `depoisDeCada` e `depoisDeTodos`.
+- **Asserções (`afirmar`):** `igual(esperado, obtido)`, `diferente(a, b)`, `verdadeiro(v)`, `falso(v)`, `nulo(v)` e `erro(funcao)`.
+
+<Playground
+  client:only="react"
+  titulo="Suíte de testes com o módulo testes"
+  linguagem="delegua"
+  altura={360}
+  codigoInicial={exemploTestes}
+/>
+
+## Gerenciamento de recursos (`tendo ... como`)
+
+A instrução `tendo <expressao> como <variavel> { ... }` garante que o recurso associado seja encerrado ao final do bloco (chamando seu método de fechamento, mesmo que ocorram erros):
+
+<Playground
+  client:only="react"
+  titulo="Bloco tendo ... como"
+  linguagem="delegua"
+  codigoInicial={exemploTendoComo}
+/>

@@ -1,0 +1,30 @@
+---
+title: DelProps (Configuração)
+description: Escreva e valide arquivos .delprops para configurar projetos Líquido e Delégua no navegador.
+---
+
+import Playground from '../../../components/Playground';
+
+**DelProps** (*Delégua Propriedades*, `@designliquido/delprops`) é o formato declarativo de configuração em português usado por projetos do ecossistema Design Líquido — como o framework web **Líquido** e o compilador nativo **`delegua-llvm`** (para configurar a compilação).
+
+Cada linha segue o padrão `chave = valor`, com suporte a comentários (`//`), textos entre aspas simples (`'...'`), números e lógicos (`verdadeiro` / `falso`).
+
+Experimente editar as propriedades abaixo — o analisador e validador oficial do `@designliquido/delprops` roda diretamente no navegador:
+
+<Playground
+  client:only="react"
+  titulo="Validador de configuracao.delprops"
+  linguagem="delprops"
+  altura={230}
+  executarAoCarregar={true}
+  codigoInicial={`// Configuração de uma aplicação Líquido
+liquido.aplicacao.nome = 'Minha API em Português'
+liquido.aplicacao.porta = 3000
+liquido.linguagem.dialeto = 'delegua'
+liquido.roteador.cors = verdadeiro
+liquido.estilos.motor = 'foles'`}
+/>
+
+## Testando erros de validação
+
+Experimente trocar `liquido.roteador.cors = verdadeiro` por um valor inválido (como `123`) e clique em **▶ Executar** para ver o validador de esquemas do DelProps em ação!

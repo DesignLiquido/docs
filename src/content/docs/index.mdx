@@ -1,38 +1,40 @@
 ---
-title: Projetos Design Líquido
-description: Conheça e aprenda a usar os projetos de software livre da Design Líquido.
+title: Design Líquido — Documentação Interativa
+description: Aprenda Delégua, seus dialetos, LMHT, FolEs, LinConEs e frameworks diretamente no navegador.
 template: splash
 hero:
-  tagline: Ferramentas para criar software em português.
+  tagline: Tutoriais interativos para criar software 100% em português — execute cada exemplo direto no navegador.
   actions:
-    - text: Conheça os projetos
-      link: /docs/projetos/delegua/
+    - text: Começar por Delégua
+      link: /docs/delegua/introducao/
       icon: right-arrow
-    - text: Comece a aprender
+    - text: Explorar todos os projetos
       link: /docs/comece-aqui/
       variant: minimal
 ---
 
-Este é o ponto de partida para explorar quatro projetos de código aberto da Design Líquido. Cada um atende a uma parte diferente da criação de software e pode ser aprendido por conta própria.
+import Playground from '../../components/Playground';
 
-## Explore os projetos
+export const exemploInicio = `var nome = "Mundo"
+escreva("Olá, " + nome + "!")
 
-### [Delégua](./projetos/delegua/)
+para (var i = 1; i <= 3; i++) {
+  escreva("Contagem: " + texto(i))
+}`;
 
-Uma linguagem de programação em português, com suporte a diferentes dialetos.
+Experimente Delégua agora mesmo, sem instalar nada. Edite o código abaixo e clique em **▶ Executar** (ou pressione `Ctrl+Enter`):
 
-### [LMHT](./projetos/lmht/)
+<Playground
+  client:only="react"
+  titulo="Seu primeiro programa em Delégua"
+  linguagem="delegua"
+  executarAoCarregar={true}
+  codigoInicial={exemploInicio}
+/>
 
-Uma linguagem de marcação em português para estruturar conteúdo.
+## O que você vai aprender aqui
 
-### [FolEs](./projetos/foles/)
-
-Folhas de estilo em português, que geram CSS para páginas web.
-
-### [LinConEs](./projetos/lincones/)
-
-Uma linguagem de consulta a bancos de dados relacionais, inspirada em SQL.
-
-## Aprenda fazendo
-
-Comece pela [trilha de primeiros passos](./comece-aqui/) e avance para os guias de cada projeto. As páginas estão sendo preparadas; por enquanto, cada seção apresenta o projeto e aponta para seu repositório de origem.
+- **Linguagem Delégua:** lógica de programação, funções, estruturas de dados, orientação a objetos e bibliotecas padrão.
+- **Dialetos:** execute **Pituguês**, **Tenda**, **Égua Clássico**, **Prisma** e **Portugol IPT** no mesmo ambiente.
+- **Web e Dados:** construa páginas com **LMHT**, estilize com **FolEs** e consulte tabelas com **LinConEs** — tudo com visualização ao vivo.
+- **Frameworks e Ecossistema:** aprenda **Líquido**, **DelProps** e as ferramentas da Design Líquido.

@@ -1,0 +1,61 @@
+---
+title: "2. Variáveis e Operadores"
+description: "Declare variáveis, constantes, tipos e realize operações em Delégua."
+---
+
+import Playground from '../../../components/Playground';
+
+Em Delégua, declaramos variáveis mutáveis com `var` (ou `variavel`/`variável`) e constantes imutáveis com `const` (ou `constante` / `fixo`).
+
+<Playground
+  client:only="react"
+  titulo="Variáveis e constantes"
+  linguagem="delegua"
+  executarAoCarregar={true}
+  codigoInicial={`var nome = "Ana"
+var pontos = 10
+pontos = pontos + 5
+
+const PI = 3.14159
+
+escreva(nome)
+escreva(pontos)
+escreva(PI)`}
+/>
+
+## Operadores aritméticos e lógicos
+
+Delégua suporta `+`, `-`, `*`, `/`, `%` (resto da divisão), `**` (potência), além de comparações (`==`, `!=`, `>`, `<`, `>=`, `<=`) e operadores lógicos em português (`e`, `ou`, `não` / `nao`).
+
+<Playground
+  client:only="react"
+  titulo="Operadores"
+  linguagem="delegua"
+  codigoInicial={`var a = 12
+var b = 5
+
+escreva("Soma: " + texto(a + b))
+escreva("Resto: " + texto(a % b))
+escreva("Potência: " + texto(2 ** 4))
+
+var maiorDeIdade = verdadeiro
+var temIngresso = falso
+
+escreva("Pode entrar?", maiorDeIdade e temIngresso)
+escreva("Tem acesso parcial?", maiorDeIdade ou temIngresso)`}
+/>
+
+## Tipagem explícita (opcional)
+
+Você pode omitir tipos ou anotá-los explicitamente (`texto`, `número`, `lógico`, `vetor`, `dicionário`):
+
+<Playground
+  client:only="react"
+  titulo="Anotação de tipos"
+  linguagem="delegua"
+  codigoInicial={`var idade: número = 25
+var linguagem: texto = "Delégua"
+var ativo: lógico = verdadeiro
+
+escreva(linguagem, "-", idade, "-", ativo)`}
+/>

@@ -1,0 +1,47 @@
+---
+title: Tenda e Égua Clássico
+description: Experimente os dialetos Tenda e Égua Clássico diretamente no navegador.
+---
+
+import Playground from '../../../components/Playground';
+
+Além do núcleo Delégua e de Pituguês, o pacote `@designliquido/delegua` também interpreta outros dialetos históricos e educacionais diretamente no navegador.
+
+## Tenda
+
+A linguagem **Tenda** utiliza `seja` para variáveis e `exiba` para saída:
+
+<Playground
+  client:only="react"
+  titulo="Exemplo em Tenda"
+  linguagem="tenda"
+  executarAoCarregar={true}
+  codigoInicial={`seja nome = "Tenda"
+exiba("Olá, " + nome + "!")`}
+/>
+
+## Égua Clássico
+
+**Égua Clássico** preserva a compatibilidade com a sintaxe original da linguagem Égua:
+
+<Playground
+  client:only="react"
+  titulo="Exemplo em Égua Clássico"
+  linguagem="egua-classico"
+  codigoInicial={`var x = 10
+var y = 20
+escreva(x + y)`}
+/>
+
+## Comparando dialetos
+
+Você pode alternar o dialeto no seletor abaixo para testar diferenças de sintaxe:
+
+<Playground
+  client:only="react"
+  titulo="Laboratório multi-dialeto"
+  linguagem="delegua"
+  mostrarSeletorDialeto={true}
+  codigoInicial={`var mensagem = "Testando dialetos no navegador!"
+escreva(mensagem)`}
+/>

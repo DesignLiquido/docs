@@ -1,0 +1,93 @@
+---
+title: "6. Vetores, Dicionários e Tuplas"
+description: "Manipule coleções ordenadas (vetores), pares chave-valor (dicionários) e tuplas imutáveis."
+---
+
+import Playground from '../../../components/Playground';
+
+export const exemploVetores = `var notas = [8, 5, 9, 6, 10]
+notas.adicionar(7)
+
+var aprovadas = notas.filtrarPor(funcao(n) {
+  retorna n >= 7
+})
+
+escreva("Todas as notas: " + texto(notas))
+escreva("Aprovadas: " + texto(aprovadas))
+escreva("Soma total: " + texto(notas.somar()))`;
+
+export const exemploDicionarios = `var projeto = {
+  "nome": "Delégua",
+  "licenca": "MIT",
+  "ativo": verdadeiro
+}
+
+escreva("Nome: " + projeto["nome"])
+escreva("Chaves: " + texto(projeto.chaves()))
+escreva("Contém 'ativo'?", projeto.contem("ativo"))`;
+
+export const exemploTuplas = `var dupla = (10, 20)
+var trio = ("Delégua", 1, verdadeiro)
+var quarteto = (255, 128, 0, 1)
+
+// Acesso por propriedades nomeadas
+escreva("Primeiro:", dupla.primeiro)
+escreva("Segundo:", dupla.segundo)
+escreva("Terceiro do trio:", trio.terceiro)
+escreva("Quarto do quarteto:", quarteto.quarto)
+
+// Acesso por índice como vetor (t[0] == t.primeiro)
+escreva("Índice 0 da dupla:", dupla[0])
+escreva("Índice 1 do trio:", trio[1])
+
+// Tuplas são imutáveis: tentar alterá-las gera erro
+tente {
+  dupla[0] = 99
+} pegue (erro) {
+  escreva("Imutabilidade:", erro)
+}`;
+
+## Vetores (listas)
+
+Vetores armazenam múltiplos valores em sequência e oferecem métodos nativos em português como `adicionar`, `remover`, `filtrar`, `mapear`, `ordenar` e `somar`:
+
+<Playground
+  client:only="react"
+  titulo="Métodos nativos de vetores"
+  linguagem="delegua"
+  executarAoCarregar={true}
+  codigoInicial={exemploVetores}
+/>
+
+## Dicionários
+
+Dicionários guardam pares de chave e valor e possuem métodos como `chaves()`, `valores()` e `contem()`:
+
+<Playground
+  client:only="react"
+  titulo="Dicionários"
+  linguagem="delegua"
+  codigoInicial={exemploDicionarios}
+/>
+
+## Tuplas
+
+Tuplas agrupam valores fixos entre parênteses e são **imutáveis** após a criação. Dependendo da quantidade de elementos, Delégua classifica a tupla em um tipo específico:
+
+- **Tamanho fixo (2 a 10 elementos):** `Dupla`, `Trio`, `Quarteto`, `Quinteto`, `Sexteto`, `Septeto`, `Octeto`, `Noneto` e `Deceto`.
+- **Mais de 10 elementos:** `TuplaN`.
+
+### Acesso por propriedades e por índice
+
+Você pode ler os elementos de uma tupla de duas formas equivalentes:
+
+1. **Propriedades nomeadas** (até o 10º elemento): `primeiro`, `segundo`, `terceiro`, `quarto`, `quinto`, `sexto`, `setimo`, `oitavo`, `nono` e `decimo`. Elementos a partir do 11º (em `TuplaN`) são acessados apenas por índice.
+2. **Índices como vetor:** `tupla[0]`, `tupla[1]`, etc. (`tupla.primeiro` equivale a `tupla[0]`).
+
+<Playground
+  client:only="react"
+  titulo="Tuplas: tipos, propriedades, índices e imutabilidade"
+  linguagem="delegua"
+  altura={310}
+  codigoInicial={exemploTuplas}
+/>

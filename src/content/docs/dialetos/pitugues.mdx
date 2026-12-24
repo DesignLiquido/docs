@@ -1,0 +1,40 @@
+---
+title: Pituguês
+description: Dialeto de Delégua com sintaxe inspirada em Python, 100% em português.
+---
+
+import Playground from '../../../components/Playground';
+
+export const exemploPituguesBasico = `nome = "Pituguês"
+imprima("Olá, " + nome + "!")
+
+para i em [1, 2, 3]:
+    imprima("Número: " + texto(i))`;
+
+export const exemploPituguesFuncao = `funcao classificar(nota):
+    se nota >= 7:
+        retorna "Aprovado"
+    senao:
+        retorna "Em recuperação"
+
+imprima(classificar(8.5))
+imprima(classificar(5.0))`;
+
+**Pituguês** é o dialeto de Delégua que adota indentação significativa e sintaxe inspirada em Python, usando `imprima(...)`, `se`/`senão`, `para ... em ...` e `funcao` sem chaves `{}`.
+
+<Playground
+  client:only="react"
+  titulo="Olá Mundo e laços em Pituguês"
+  linguagem="pitugues"
+  executarAoCarregar={true}
+  codigoInicial={exemploPituguesBasico}
+/>
+
+## Funções e condicionais em Pituguês
+
+<Playground
+  client:only="react"
+  titulo="Funções em Pituguês"
+  linguagem="pitugues"
+  codigoInicial={exemploPituguesFuncao}
+/>

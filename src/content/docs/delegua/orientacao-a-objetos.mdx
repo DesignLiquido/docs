@@ -1,0 +1,72 @@
+---
+title: "7. Orientação a Objetos"
+description: "Crie classes, construtores, métodos e herança em Delégua."
+---
+
+import Playground from '../../../components/Playground';
+
+export const exemploContaBancaria = `classe ContaBancaria {
+  titular: texto
+  saldo: número
+
+  construtor(titular: texto, saldoInicial: número) {
+    isto.titular = titular
+    isto.saldo = saldoInicial
+  }
+
+  depositar(valor: número) {
+    isto.saldo = isto.saldo + valor
+  }
+
+  resumo() {
+    retorna isto.titular + ": R$ " + texto(isto.saldo)
+  }
+}
+
+var conta = ContaBancaria("João", 100)
+conta.depositar(50)
+escreva(conta.resumo())`;
+
+export const exemploHeranca = `classe Animal {
+  nome: texto
+
+  construtor(nome: texto) {
+    isto.nome = nome
+  }
+
+  falar() {
+    escreva(isto.nome + " faz um som.")
+  }
+}
+
+classe Cachorro herda Animal {
+  falar() {
+    escreva(isto.nome + " diz: Au au!")
+  }
+}
+
+var rex = Cachorro("Rex")
+rex.falar()`;
+
+## Classes e construtores
+
+Em Delégua, uma classe usa `classe`, referência à instância com `isto` e construtor com `construtor(...)`:
+
+<Playground
+  client:only="react"
+  titulo="Classe ContaBancaria"
+  linguagem="delegua"
+  executarAoCarregar={true}
+  codigoInicial={exemploContaBancaria}
+/>
+
+## Herança com `herda`
+
+Uma classe pode herdar propriedades e métodos de outra usando `herda` e `super`:
+
+<Playground
+  client:only="react"
+  titulo="Herança entre classes"
+  linguagem="delegua"
+  codigoInicial={exemploHeranca}
+/>

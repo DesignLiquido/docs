@@ -1,0 +1,52 @@
+---
+title: Líquido (Framework Web)
+description: Aprenda a criar rotas e respostas HTTP em português com o framework Líquido.
+---
+
+import Playground from '../../../components/Playground';
+
+export const exemploLiquidoJson = `// Exemplo de manipulador de rota em Líquido
+var nome = requisicao["parametros"]["nome"]
+
+resposta.status(200).json({
+  "mensagem": "Olá, " + nome + "!",
+  "metodo": requisicao["metodo"],
+  "caminho": requisicao["caminho"]
+})`;
+
+export const exemploLiquidoHtml = `var usuario = requisicao["parametros"]["nome"]
+resposta.status(200).enviar("<h1>Bem-vindo, " + usuario + "</h1>")`;
+
+**Líquido** é o framework web da Design Líquido para construir APIs REST e aplicações web completas usando **Delégua**, **LMHT**, **FolEs** e **LinConEs**.
+
+Embora o servidor completo do Líquido rode em Node.js (`@designliquido/delegua-node`), você pode testar controladores e manipulação de `requisicao` e `resposta` diretamente no simulador abaixo:
+
+<Playground
+  client:only="react"
+  titulo="Rota GET /ola no Líquido (Simulador)"
+  linguagem="liquido"
+  metodoHttp="GET"
+  caminhoHttp="/ola"
+  altura={230}
+  executarAoCarregar={true}
+  codigoInicial={exemploLiquidoJson}
+/>
+
+## Retornando HTML / LMHT
+
+Uma rota do Líquido também pode responder com HTML gerado dinamicamente:
+
+<Playground
+  client:only="react"
+  titulo="Resposta HTML em rota Líquido"
+  linguagem="liquido"
+  metodoHttp="GET"
+  caminhoHttp="/painel"
+  altura={210}
+  codigoInicial={exemploLiquidoHtml}
+/>
+
+## Próximos passos com Líquido
+
+- Para executar o servidor HTTP real em sua máquina, instale o pacote `liquido` via npm e configure o projeto com um arquivo `configuracao.delprops`.
+- Veja como configurar o Líquido na página de [DelProps](/docs/frameworks/delprops/).

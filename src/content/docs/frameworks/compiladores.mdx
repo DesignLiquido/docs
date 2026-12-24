@@ -1,0 +1,187 @@
+---
+title: Compilação para binário
+description: Como compilar programas Delégua para binários nativos, WebAssembly e consoles no Linux, macOS e Windows com delegua-llvm e delegua-compiladores.
+---
+
+Além de executar no navegador e em Node.js, Delégua possui compiladores para gerar **binários nativos** (Linux, macOS, Windows), **WebAssembly (Wasm)** e **ROMs de consoles** por meio de dois projetos principais:
+
+- **[`@designliquido/delegua-llvm`](https://github.com/DesignLiquido/delegua-llvm):** compilador canônico que gera representação intermediária **LLVM IR** e produz executáveis nativos com suporte a FFI, gerenciamento de memória (ARC), exceções e depuração DWARF.
+- **[`delegua-compiladores`](https://github.com/DesignLiquido/delegua-compiladores):** monorepositório com compiladores especializados para LLVM/Clang, x64 (NASM), ARM, RISC-V, WebAssembly e jogos em C.
+
+---
+
+## Caminho 1: Compilando com `@designliquido/delegua-llvm`
+
+O `delegua-llvm` funciona em Node.js e gera um binário executável a partir de qualquer arquivo `.delegua`.
+
+### 1. Instalação no Linux (Ubuntu / Debian)
+
+Requer **Node.js (LTS)**, **Yarn**, **CMake** e **LLVM 23**:
+
+```sh
+sudo apt-get update
+sudo apt-get install -y wget gnupg lsb-release ca-certificates cmake zlib1g-dev build-essential python3
+
+wget https://apt.llvm.org/llvm.sh
+chmod +x llvm.sh
+sudo ./llvm.sh 23
+
+sudo update-alternatives --install /usr/bin/clang clang /usr/bin/clang-23 230
+sudo update-alternatives --install /usr/bin/clang++ clang++ /usr/bin/clang++-23 230
+sudo update-alternatives --install /usr/bin/opt opt /usr/bin/opt-23 230
+sudo update-alternatives --install /usr/bin/llvm-config llvm-config /usr/bin/llvm-config-23 230
+
+clang --version
+opt --version
+llvm-config --version
+```
+
+Após clonar o repositório `delegua-llvm`, instale as dependências com `yarn`.
+
+### 2. Instalação no macOS
+
+Com o [Homebrew](https://brew.sh/) instalado:
+
+```sh
+brew install cmake llvm@17
+echo 'export PATH="/opt/homebrew/opt/llvm@17/bin:$PATH"' >> ~/.zshrc
+source ~/.zshrc
+```
+
+> Em Macs com chip Apple Silicon, o Homebrew instala em `/opt/homebrew/opt/...`. Verifique `clang --version` e `llvm-config --version` antes de rodar `yarn`.
+
+### 3. Compilar seu primeiro programa
+
+Crie um arquivo `ola.delegua`:
+
+```delegua
+escreva("Olá do binário nativo em Delégua!")
+```
+
+Execute o compilador via `npx`:
+
+```sh
+npx @designliquido/delegua-llvm ola.delegua
+./ola
+```
+
+### 4. Opções principais da CLI
+
+| Opção | Descrição |
+|---|---|
+| `-o <nome>` | Define o nome do binário de saída |
+| `-g`, `--debug` | Emite símbolos de depuração DWARF no binário |
+| `--alvo <sistema-arquitetura>` | Compila de forma cruzada para outro alvo (`--target`) |
+| `--listar-alvos` | Lista os alvos disponíveis |
+| `--compilador-c <comando>` | Escolhe o compilador C usado na ligação |
+| `--sysroot <diretório>` | Aponta cabeçalhos e bibliotecas do alvo para compilação cruzada |
+
+Para Windows e recursos avançados (classes estrangeiras/FFI, módulos embutidos `processo`, `rede`, `tempo`, exceções e ARC), consulte a [wiki do `delegua-llvm`](https://github.com/DesignLiquido/delegua-llvm/wiki).
+
+---
+
+## Caminho 2: Compiladores de `delegua-compiladores` (Linux e macOS)
+
+O monorepositório [`delegua-compiladores`](https://github.com/DesignLiquido/delegua-compiladores) reúne compiladores independentes para múltiplos alvos:
+
+### `delegua-nativo` (LLVM IR → Clang)
+
+- **Linux (Ubuntu/Debian):**
+  ```sh
+  wget https://apt.llvm.org/llvm.sh
+  sudo chmod +x llvm.sh
+  sudo ./llvm.sh 17
+  sudo apt-get install -y cmake zlib1g-dev
+  ```
+- **macOS:**
+  ```sh
+  brew install cmake llvm@17
+  echo 'export PATH="/opt/homebrew/opt/llvm@17/bin:$PATH"' >> ~/.zshrc
+  source ~/.zshrc
+  ```
+- **Uso:**
+  ```sh
+  npx @designliquido/delegua-nativo meu_programa.delegua --otimizar O2 -o saida
+  ```
+
+### `delegua-x64` (NASM assembly → binário x64, sem LLVM)
+
+- **Linux:**
+  ```sh
+  sudo apt install nasm binutils
+  ```
+- **macOS:** o alvo nativo do `delegua-x64` gera binários ELF para Linux ou PE para Windows (`--alvo linux|windows`). No macOS, você pode instalar o `nasm` via Homebrew (`brew install nasm`) e especificar `--alvo linux` ou testar dentro de um container Linux.
+- **Uso:**
+  ```sh
+  npx delegua-x64 meu_programa.delegua -o saida
+  ```
+
+### `delegua-arm` (GNU Assembler → ARM, sem LLVM)
+
+- **Linux (Ubuntu/Debian):**
+  ```sh
+  sudo apt install gcc-arm-linux-gnueabihf binutils-arm-linux-gnueabihf
+  ```
+  Ferramentas usadas no `PATH`: `arm-linux-gnueabihf-as` e `arm-linux-gnueabihf-ld` (ou toolchain do Android NDK para `--alvo android`).
+- **macOS:** utilize o toolchain ARM em um container Linux ou o Android NDK no macOS para o alvo `android`.
+- **Uso:**
+  ```sh
+  npx delegua-arm meu_programa.delegua
+  ```
+
+### `delegua-risc-v` (GNU Assembler → RISC-V, sem LLVM)
+
+- **Linux (Ubuntu/Debian):**
+  ```sh
+  # RISC-V 64-bit (padrão)
+  sudo apt install gcc-riscv64-linux-gnu binutils-riscv64-linux-gnu
+
+  # RISC-V 32-bit
+  sudo apt install gcc-riscv32-linux-gnu binutils-riscv32-linux-gnu
+  ```
+- **macOS:** utilize um toolchain cruzado `riscv64-linux-gnu` via Homebrew/container Linux para montagem e linkagem ELF.
+- **Uso:**
+  ```sh
+  npx delegua-riscv meu_programa.delegua
+  ```
+
+### `delegua-wasm` (WAT → WebAssembly `.wasm`, sem LLVM)
+
+- **Linux:** `sudo apt install wabt`
+- **macOS:** `brew install wabt`
+- **Uso:**
+  ```sh
+  npx delegua-wasm programa.delegua --gerar-host
+  node programa.mjs
+  # ou execute diretamente com wasmtime / wasmer:
+  wasmtime programa.wasm
+  ```
+
+### `delegua-c-jogos` (Delégua → C para desktop e consoles)
+
+- **Alvo hospedeiro (Linux e macOS):** requer apenas um compilador C (`gcc`, `clang` ou `cc`). No macOS, `xcode-select --install` já fornece `clang` e `cc`; no Linux, `sudo apt install build-essential`.
+- **Consoles (`megadrive`, `snes`, `ps1`, `n64`, `ps2`, `psp`):** funcionam tanto no **Linux** quanto no **macOS** usando **Docker** (as imagens e SDKs oficiais são baixados automaticamente na primeira execução).
+- **Uso:**
+  ```sh
+  npx delegua-c-jogos blocos.delegua                  # executável nativo (Linux/macOS/Windows)
+  npx delegua-c-jogos blocos.delegua --alvo megadrive # ROM de Mega Drive via Docker/SGDK
+  npx delegua-c-jogos blocos.delegua --alvo snes      # ROM de Super Nintendo via Docker/PVSnesLib
+  npx delegua-c-jogos blocos.delegua --alvo n64       # ROM de Nintendo 64 via Docker/libdragon
+  ```
+
+---
+
+## Compilando e testando o monorepositório `delegua-compiladores`
+
+1. Clone o repositório e instale as dependências com Yarn:
+   ```sh
+   yarn
+   ```
+2. Empacote todos os compiladores:
+   ```sh
+   yarn empacotar
+   ```
+3. Execute os testes unitários:
+   ```sh
+   yarn testes-unitarios
+   ```

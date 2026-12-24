@@ -1,0 +1,69 @@
+---
+title: "5. Funções e Escopos"
+description: "Organize e reutilize lógica com funções nomeadas, anônimas e recursão."
+---
+
+import Playground from '../../../components/Playground';
+
+export const exemploFuncoes = `funcao saudar(nome) {
+  retorna "Olá, " + nome + "!"
+}
+
+funcao somar(a, b) {
+  retorna a + b
+}
+
+escreva(saudar("Maria"))
+escreva("Soma: " + texto(somar(7, 8)))`;
+
+export const exemploAnonimas = `var dobrar = funcao(x) {
+  retorna x * 2
+}
+
+var numeros = [1, 2, 3, 4]
+var dobrados = numeros.mapear(dobrar)
+
+escreva(dobrados)`;
+
+export const exemploFatorial = `funcao fatorial(n) {
+  se n <= 1 {
+    retorna 1
+  }
+  retorna n * fatorial(n - 1)
+}
+
+escreva("5! = " + texto(fatorial(5)))`;
+
+## Declarando funções
+
+Use `funcao` (ou `função`) para definir blocos reutilizáveis com parâmetros e `retorna`:
+
+<Playground
+  client:only="react"
+  titulo="Funções e retorno"
+  linguagem="delegua"
+  executarAoCarregar={true}
+  codigoInicial={exemploFuncoes}
+/>
+
+## Funções anônimas e de ordem superior
+
+Funções podem ser atribuídas a variáveis e passadas como argumento para outras funções:
+
+<Playground
+  client:only="react"
+  titulo="Funções anônimas"
+  linguagem="delegua"
+  codigoInicial={exemploAnonimas}
+/>
+
+## Recursão e escopo léxico
+
+Variáveis declaradas dentro de uma função pertencem apenas ao seu escopo local:
+
+<Playground
+  client:only="react"
+  titulo="Fatorial recursivo"
+  linguagem="delegua"
+  codigoInicial={exemploFatorial}
+/>

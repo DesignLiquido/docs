@@ -1,0 +1,55 @@
+---
+title: LMHT (Linguagem de Marcação)
+description: Crie documentos estruturados em português com LMHT e visualize o HTML resultante ao vivo.
+---
+
+import Playground from '../../../components/Playground';
+
+export const exemploLmhtBasico = `<lmht>
+  <cabeça>
+    <título>Minha Página em LMHT</título>
+  </cabeça>
+  <corpo>
+    <h1>Olá, LMHT!</h1>
+    <p>Escrevendo páginas web <strong>100% em português</strong>.</p>
+    <ul>
+      <li>Marcadores intuitivos</li>
+      <li>Tradução direta para HTML</li>
+      <li>Integração nativa com FolEs</li>
+    </ul>
+  </corpo>
+</lmht>`;
+
+export const exemploLmhtForm = `<lmht>
+  <corpo>
+    <h2>Cadastro Rápido</h2>
+    <formulário>
+      <etiqueta>Nome:</etiqueta>
+      <entrada tipo="texto" placeholder="Digite seu nome" />
+      <botão tipo="enviar">Enviar</botão>
+    </formulário>
+  </corpo>
+</lmht>`;
+
+**LMHT** (*Linguagem de Marcação de HiperTexto*) é a alternativa em português ao HTML. Cada marcador (`<lmht>`, `<cabeça>`, `<corpo>`, `<título>`, `<botão>`, `<lista-nao-ordenada>`, etc.) é traduzido diretamente para HTML padrão pelo pacote `@designliquido/lmht-js`.
+
+Experimente editar o documento LMHT abaixo e alterne entre as abas **Visualização** e **HTML Gerado**:
+
+<Playground
+  client:only="react"
+  titulo="Documento LMHT ao vivo"
+  linguagem="lmht"
+  altura={280}
+  executarAoCarregar={true}
+  codigoInicial={exemploLmhtBasico}
+/>
+
+## Formulários e componentes interativos
+
+<Playground
+  client:only="react"
+  titulo="Formulário em LMHT"
+  linguagem="lmht"
+  altura={240}
+  codigoInicial={exemploLmhtForm}
+/>

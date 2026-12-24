@@ -1,0 +1,52 @@
+---
+title: "1. Olá Mundo e Saída"
+description: "Escreva e execute seu primeiro programa em Delégua no navegador."
+---
+
+import Playground from '../../../components/Playground';
+
+**Delégua** é uma linguagem de programação em português que roda tanto no navegador quanto no servidor (via Node.js). Para exibir mensagens na saída padrão, usamos a função nativa `escreva(...)`.
+
+<Playground
+  client:only="react"
+  titulo="Olá Mundo"
+  linguagem="delegua"
+  executarAoCarregar={true}
+  codigoInicial={`escreva("Olá, Mundo!")
+escreva("Bem-vindo(a) à linguagem Delégua.")`}
+/>
+
+## Acentuação opcional
+
+Por acessibilidade, palavras reservadas de Delégua funcionam **com ou sem acento** (por exemplo, `função` e `funcao`, `senão` e `senao`, `lógico` e `logico`).
+
+## Interpolação e concatenação de textos
+
+Você pode combinar textos com `+` ou interpolar variáveis usando `${...}` dentro de aspas:
+
+<Playground
+  client:only="react"
+  titulo="Concatenação e interpolação"
+  linguagem="delegua"
+  codigoInicial={`var linguagem = "Delégua"
+var versao = 1
+
+escreva("Aprendendo " + linguagem + "!")
+escreva("Versão atual: \${versao}")`}
+/>
+
+## Comentários no código
+
+Comentários servem para explicar o código e são ignorados na execução:
+
+<Playground
+  client:only="react"
+  titulo="Comentários de linha e de bloco"
+  linguagem="delegua"
+  codigoInicial={`// Comentário de uma linha
+/*
+  Comentário de
+  múltiplas linhas
+*/
+escreva("Apenas esta linha aparece na saída.")`}
+/>

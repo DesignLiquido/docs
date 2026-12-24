@@ -1,0 +1,44 @@
+---
+title: VisuAlg, Portugol, Potigol e Mapler
+description: Visão geral dos dialetos educacionais suportados pelo ecossistema Design Líquido.
+---
+
+import Playground from '../../../components/Playground';
+
+export const exemploPortugolIpt = `inicio
+  inteiro a <- 5
+  inteiro b <- 7
+  escrever a + b
+fim`;
+
+export const exemploPrisma = `local nome = "Prisma"
+imprima("Olá, " .. nome)`;
+
+O ecossistema Design Líquido mantém pacotes dedicados para os principais dialetos de ensino de lógica de programação no Brasil:
+
+- **VisuAlg** (`@designliquido/visualg`): compatível com algoritmos `algoritmo ... inicio ... fimalgoritmo` e `escreval(...)`.
+- **Portugol Studio** (`@designliquido/portugol-studio`): compatível com `programa { funcao inicio() { ... } }`.
+- **Potigol** (`@designliquido/potigol`): linguagem funcional e imperativa em português.
+- **Mapler** (`@designliquido/mapler`): dialeto didático com `variaveis` e `inicio ... fim`.
+- **Portugol IPT** (`@designliquido/delegua`): incluído diretamente no núcleo de Delégua.
+
+## Executando Portugol IPT no navegador
+
+<Playground
+  client:only="react"
+  titulo="Portugol IPT"
+  linguagem="portugol-ipt"
+  executarAoCarregar={true}
+  codigoInicial={exemploPortugolIpt}
+/>
+
+## Executando Prisma no navegador
+
+<Playground
+  client:only="react"
+  titulo="Prisma"
+  linguagem="prisma"
+  codigoInicial={exemploPrisma}
+/>
+
+> Para executar **VisuAlg**, **Portugol Studio**, **Potigol** e **Mapler** no terminal ou no VS Code, instale a extensão oficial da Design Líquido para VS Code ou utilize o pacote `@designliquido/delegua-completo`.

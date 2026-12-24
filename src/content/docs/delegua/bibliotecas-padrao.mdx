@@ -1,0 +1,58 @@
+---
+title: "9. Bibliotecas Padrão e Importações"
+description: "Use importações estruturadas e bibliotecas padrão (matemática, estatística, física, json, tempo, criptografia e brasil) no navegador."
+---
+
+import Playground from '../../../components/Playground';
+
+export const exemploImportacaoEstruturada = `importar tudo como mat de "matematica"
+importar { media, mediana } de "estatistica"
+
+escreva("Raiz de 144:", mat.raizQuadrada(144))
+escreva("Seno de 0:", mat.seno(0))
+escreva("Média:", media([10, 20, 30, 40]))
+escreva("Mediana:", mediana([10, 20, 30, 40]))`;
+
+export const exemploImportacaoDinamica = `var json = importar("json")
+var tempo = importar("tempo")
+
+var dados = json.textoParaObjeto('{"curso": "Delégua", "nivel": "Inicial"}')
+escreva("Curso: " + dados["curso"])
+escreva("Agora: " + texto(tempo.agora()))`;
+
+O ecossistema Delégua conta com diversas bibliotecas modulares que funcionam diretamente no navegador.
+
+## Importação estruturada (`importar ... de`)
+
+Você pode importar um módulo inteiro com um apelido (`importar tudo como <apelido> de "<modulo>"`) ou importar apenas funções específicas (`importar { a, b } de "<modulo>"`):
+
+<Playground
+  client:only="react"
+  titulo="Importação estruturada (matematica e estatistica)"
+  linguagem="delegua"
+  executarAoCarregar={true}
+  codigoInicial={exemploImportacaoEstruturada}
+/>
+
+## Importação via função `importar(...)`
+
+Também é possível importar módulos dinamicamente atribuindo o retorno de `importar("<modulo>")` a uma variável:
+
+<Playground
+  client:only="react"
+  titulo="delegua-json e delegua-tempo"
+  linguagem="delegua"
+  codigoInicial={exemploImportacaoDinamica}
+/>
+
+## Bibliotecas disponíveis no navegador
+
+- `matematica` (`@designliquido/delegua-matematica`)
+- `estatistica` (`@designliquido/delegua-estatistica`)
+- `fisica` (`@designliquido/delegua-fisica`)
+- `json` (`@designliquido/delegua-json`)
+- `tempo` (`@designliquido/delegua-tempo`)
+- `criptografia` (`@designliquido/delegua-criptografia`)
+- `brasil` (`@designliquido/delegua-brasil`)
+
+Para acesso a arquivos, rede, banco de dados e automação em servidor, utilize o [Delégua Node / Delégua Completo](/docs/frameworks/ecossistema/).

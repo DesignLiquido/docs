@@ -1,0 +1,66 @@
+---
+title: "3. Entrada e Condicionais"
+description: "Leia dados do usuário e controle o fluxo com se, senão e escolha."
+---
+
+import Playground from '../../../components/Playground';
+
+export const exemploSeSenao = `var nota = 7.5
+
+se nota >= 7 {
+  escreva("Aprovado!")
+} senão se nota >= 5 {
+  escreva("Recuperação.")
+} senão {
+  escreva("Reprovado.")
+}`;
+
+export const exemploEscolha = `var dia = 3
+
+escolha dia {
+  caso 1:
+    escreva("Domingo")
+  caso 2:
+    escreva("Segunda-feira")
+  caso 3:
+    escreva("Terça-feira")
+  padrão:
+    escreva("Outro dia da semana")
+}`;
+
+export const exemploLeia = `var nome = leia("Qual é o seu nome?")
+escreva("Olá, " + nome + "!")`;
+
+## Desvios com `se` e `senão`
+
+Use `se`, `senão se` e `senão` para tomar decisões com base em condições lógicas:
+
+<Playground
+  client:only="react"
+  titulo="Condicionais se / senão"
+  linguagem="delegua"
+  executarAoCarregar={true}
+  codigoInicial={exemploSeSenao}
+/>
+
+## Estrutura `escolha` / `caso`
+
+Quando há vários valores possíveis para uma mesma expressão, `escolha` torna o código mais legível:
+
+<Playground
+  client:only="react"
+  titulo="Escolha / caso"
+  linguagem="delegua"
+  codigoInicial={exemploEscolha}
+/>
+
+## Lendo dados com `leia()`
+
+A função `leia("mensagem")` solicita uma entrada do usuário (no navegador, abre uma caixa de diálogo):
+
+<Playground
+  client:only="react"
+  titulo="Entrada com leia()"
+  linguagem="delegua"
+  codigoInicial={exemploLeia}
+/>
