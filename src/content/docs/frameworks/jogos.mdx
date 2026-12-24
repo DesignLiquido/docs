@@ -1,0 +1,252 @@
+---
+title: Jogos e Consoles (delegua-c-jogos)
+description: Crie jogos em Delégua para navegador, desktop e consoles retrô (Mega Drive, SNES, PS1, N64, PS2 e PSP) com delegua-c-jogos.
+---
+
+import JogoPlayground from '../../../components/JogoPlayground';
+
+export const exemploCobrinha = `var jogos = importar('jogos')
+
+constante LARGURA = 20
+constante ALTURA = 18
+constante ORIGEM_X = 2
+constante ORIGEM_Y = 5
+constante TAMANHO_MAXIMO = LARGURA * ALTURA
+
+constante COR_BORDA = 3
+constante COR_FUNDO = 11
+constante COR_CABECA = 6
+constante COR_CORPO = 7
+constante COR_FRUTA = 4
+
+constante TITULO = 0
+constante JOGANDO = 1
+constante FIM = 2
+
+constante DIR_CIMA = 0
+constante DIR_DIREITA = 1
+constante DIR_BAIXO = 2
+constante DIR_ESQUERDA = 3
+
+var cobraX = jogos.criarVetor(TAMANHO_MAXIMO, 0)
+var cobraY = jogos.criarVetor(TAMANHO_MAXIMO, 0)
+
+var estado = TITULO
+var tamanho = 3
+var direcao = DIR_DIREITA
+var proximaDirecao = DIR_DIREITA
+var frutaX = 14
+var frutaY = 9
+var contadorPasso = 0
+var atrasoPasso = 8
+var pontos = 0
+var recorde = 0
+
+funcao estaNaCobra(x, y) {
+    para (var i = 0; i < tamanho; i++) {
+        se (cobraX[i] == x e cobraY[i] == y) {
+            retorna verdadeiro
+        }
+    }
+    retorna falso
+}
+
+funcao sortearFruta() {
+    var tentativas = 0
+    enquanto (tentativas < 100) {
+        var fx = aleatorioEntre(0, LARGURA)
+        var fy = aleatorioEntre(0, ALTURA)
+        se (nao estaNaCobra(fx, fy)) {
+            frutaX = fx
+            frutaY = fy
+            retorna
+        }
+        tentativas++
+    }
+}
+
+funcao iniciarPartida() {
+    tamanho = 3
+    direcao = DIR_DIREITA
+    proximaDirecao = DIR_DIREITA
+    pontos = 0
+    contadorPasso = 0
+    atrasoPasso = 8
+
+    var cx = LARGURA \\ 2
+    var cy = ALTURA \\ 2
+    para (var i = 0; i < tamanho; i++) {
+        cobraX[i] = cx - i
+        cobraY[i] = cy
+    }
+    sortearFruta()
+}
+
+funcao lerControles() {
+    se (jogos.botaoPressionado(jogos.BOTAO_CIMA) e direcao != DIR_BAIXO) {
+        proximaDirecao = DIR_CIMA
+    } senao se (jogos.botaoPressionado(jogos.BOTAO_BAIXO) e direcao != DIR_CIMA) {
+        proximaDirecao = DIR_BAIXO
+    } senao se (jogos.botaoPressionado(jogos.BOTAO_ESQUERDA) e direcao != DIR_DIREITA) {
+        proximaDirecao = DIR_ESQUERDA
+    } senao se (jogos.botaoPressionado(jogos.BOTAO_DIREITA) e direcao != DIR_ESQUERDA) {
+        proximaDirecao = DIR_DIREITA
+    }
+}
+
+funcao passo() {
+    lerControles()
+    contadorPasso++
+    se (contadorPasso < atrasoPasso) {
+        retorna
+    }
+    contadorPasso = 0
+    direcao = proximaDirecao
+
+    var novoX = cobraX[0]
+    var novoY = cobraY[0]
+    se (direcao == DIR_CIMA) {
+        novoY--
+    } senao se (direcao == DIR_BAIXO) {
+        novoY++
+    } senao se (direcao == DIR_ESQUERDA) {
+        novoX--
+    } senao {
+        novoX++
+    }
+
+    se (novoX < 0 ou novoX >= LARGURA ou novoY < 0 ou novoY >= ALTURA) {
+        estado = FIM
+        retorna
+    }
+
+    var comeu = novoX == frutaX e novoY == frutaY
+    var limiteCorpo = tamanho - 1
+    se (comeu) {
+        limiteCorpo = tamanho
+    }
+    para (var i = 0; i < limiteCorpo; i++) {
+        se (cobraX[i] == novoX e cobraY[i] == novoY) {
+            estado = FIM
+            retorna
+        }
+    }
+
+    se (comeu e tamanho < TAMANHO_MAXIMO) {
+        tamanho++
+    }
+    para (var i = tamanho - 1; i > 0; i--) {
+        cobraX[i] = cobraX[i - 1]
+        cobraY[i] = cobraY[i - 1]
+    }
+    cobraX[0] = novoX
+    cobraY[0] = novoY
+
+    se (comeu) {
+        pontos = pontos + 10
+        se (pontos > recorde) {
+            recorde = pontos
+        }
+        se (atrasoPasso > 3 e pontos % 50 == 0) {
+            atrasoPasso--
+        }
+        sortearFruta()
+    }
+}
+
+funcao desenharCampo() {
+    jogos.limparTela()
+    para (var y = -1; y <= ALTURA; y++) {
+        jogos.desenharCelula(ORIGEM_X - 1, ORIGEM_Y + y, COR_BORDA)
+        jogos.desenharCelula(ORIGEM_X + LARGURA, ORIGEM_Y + y, COR_BORDA)
+    }
+    para (var x = 0; x < LARGURA; x++) {
+        jogos.desenharCelula(ORIGEM_X + x, ORIGEM_Y - 1, COR_BORDA)
+        jogos.desenharCelula(ORIGEM_X + x, ORIGEM_Y + ALTURA, COR_BORDA)
+    }
+    para (var y = 0; y < ALTURA; y++) {
+        para (var x = 0; x < LARGURA; x++) {
+            jogos.desenharCelula(ORIGEM_X + x, ORIGEM_Y + y, COR_FUNDO)
+        }
+    }
+
+    jogos.desenharCelula(ORIGEM_X + frutaX, ORIGEM_Y + frutaY, COR_FRUTA)
+
+    para (var i = tamanho - 1; i >= 0; i--) {
+        var cor = COR_CORPO
+        se (i == 0) {
+            cor = COR_CABECA
+        }
+        jogos.desenharCelula(ORIGEM_X + cobraX[i], ORIGEM_Y + cobraY[i], cor)
+    }
+
+    jogos.desenharTexto(2, 2, "COBRINHA")
+    jogos.desenharTexto(24, 5, "PONTOS")
+    jogos.desenharNumero(24, 6, pontos)
+    jogos.desenharTexto(24, 9, "RECORDE")
+    jogos.desenharNumero(24, 10, recorde)
+}
+
+enquanto (verdadeiro) {
+    se (estado == TITULO) {
+        aleatorioEntre(0, LARGURA)
+        jogos.limparTela()
+        jogos.desenharTexto(12, 10, "COBRINHA")
+        jogos.desenharTexto(9, 14, "APERTE INICIAR")
+        se (jogos.botaoPressionado(jogos.BOTAO_INICIAR)) {
+            iniciarPartida()
+            estado = JOGANDO
+        }
+    } senao se (estado == JOGANDO) {
+        passo()
+        desenharCampo()
+    } senao {
+        desenharCampo()
+        jogos.desenharTexto(8, 13, "FIM DE JOGO")
+        se (jogos.botaoPressionado(jogos.BOTAO_INICIAR)) {
+            estado = TITULO
+        }
+    }
+    jogos.esperarQuadro()
+}`;
+
+**`delegua-c-jogos`** (parte de [`delegua-compiladores`](https://github.com/DesignLiquido/delegua-compiladores)) compila jogos escritos em Delégua com o módulo `jogos` para **executáveis nativos** e **ROMs de consoles clássicos**.
+
+O código abaixo (`exemplos/cobrinha/cobrinha.delegua`) roda agora mesmo no simulador HTML5 Canvas (`32 × 28` células de `8 × 8` pixels) e pode ser compilado sem alterações para cada console suportado!
+
+<JogoPlayground
+  client:only="react"
+  titulo="Cobrinha (Snake) em Delégua"
+  codigoInicial={exemploCobrinha}
+  alturaEditor={420}
+/>
+
+## A API `jogos`
+
+- **Grade de tela:** `32 × 28` células (`256 × 224` px), paleta fixa de `0` a `15`.
+- **Desenho:** `jogos.limparTela()`, `jogos.desenharCelula(x, y, cor)`, `jogos.desenharTexto(x, y, texto)`, `jogos.desenharNumero(x, y, n)`.
+- **Controles:** `jogos.botao(BOTAO_*)` e `jogos.botaoPressionado(BOTAO_*)` (`BOTAO_CIMA`, `BOTAO_BAIXO`, `BOTAO_ESQUERDA`, `BOTAO_DIREITA`, `BOTAO_A`, `BOTAO_B`, `BOTAO_INICIAR`).
+- **Sincronização:** `jogos.esperarQuadro()` apresenta o quadro atual e aguarda o próximo *frame* (~60 FPS).
+
+## Compilando para cada plataforma
+
+```sh
+npx delegua-c-jogos exemplos/cobrinha/cobrinha.delegua                  # Desktop (Windows/Linux/macOS)
+npx delegua-c-jogos exemplos/cobrinha/cobrinha.delegua --alvo megadrive # ROM Mega Drive (.bin)
+npx delegua-c-jogos exemplos/cobrinha/cobrinha.delegua --alvo snes      # ROM Super Nintendo (.sfc)
+npx delegua-c-jogos exemplos/cobrinha/cobrinha.delegua --alvo ps1       # PlayStation 1 (.ps-exe)
+npx delegua-c-jogos exemplos/cobrinha/cobrinha.delegua --alvo n64       # Nintendo 64 (.z64)
+npx delegua-c-jogos exemplos/cobrinha/cobrinha.delegua --alvo ps2       # PlayStation 2 (.elf)
+npx delegua-c-jogos exemplos/cobrinha/cobrinha.delegua --alvo psp       # PSP (EBOOT.PBP)
+```
+
+## Executando ROMs compiladas no navegador
+
+Caso queira incorporar as ROMs geradas diretamente em páginas web usando emuladores em WebAssembly:
+
+| Alvo | Emulador recomendado no navegador | Núcleo / Observação |
+|---|---|---|
+| `megadrive`, `snes`, `n64`, `ps1` | [**EmulatorJS**](https://emulatorjs.org/) | `genesis_plus_gx`, `snes9x`, `mupen64plus_next`, `pcsx_rearmed` (não exigem BIOS para *homebrew*) |
+| `psp` | **EmulatorJS** (`ppsspp`) | Requer `SharedArrayBuffer` (`coi-serviceworker` em hospedagem estática como GitHub Pages) |
+| `ps2` | **Play! (`playjs`)** | Possui versão WebAssembly com HLE BIOS embutida para `.elf` *homebrew* |
+| `hospedeiro` (`--alvo c`) | **Emscripten (`emcc`)** | Compila o projeto C portável diretamente para WebAssembly + Canvas |

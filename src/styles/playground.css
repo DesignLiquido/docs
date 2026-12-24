@@ -221,3 +221,92 @@
   max-width: 100%;
   height: auto;
 }
+
+.dl-jogo-layout {
+  display: grid;
+  grid-template-columns: minmax(260px, 320px) 1fr;
+  background: var(--sl-color-bg);
+}
+
+@media (max-width: 860px) {
+  .dl-jogo-layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+.dl-jogo-canvas-col {
+  padding: 0.9rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.65rem;
+  border-right: 1px solid var(--sl-color-gray-5);
+}
+
+.dl-jogo-canvas {
+  width: 256px;
+  height: 224px;
+  background: #000000;
+  border: 2px solid var(--sl-color-gray-4);
+  border-radius: 0.35rem;
+  image-rendering: pixelated;
+  outline: none;
+}
+
+.dl-jogo-canvas:focus {
+  border-color: var(--sl-color-accent);
+}
+
+.dl-jogo-dica {
+  margin: 0;
+  font-size: 0.75rem;
+  text-align: center;
+  color: var(--sl-color-gray-2);
+}
+
+.dl-gamepad {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  gap: 0.75rem;
+  margin-top: 0.25rem;
+}
+
+.dl-dpad {
+  display: grid;
+  grid-template-columns: repeat(3, 30px);
+  grid-template-rows: repeat(3, 30px);
+  gap: 2px;
+}
+
+.dl-pad-btn {
+  border: 1px solid var(--sl-color-gray-4);
+  background: var(--sl-color-gray-6);
+  color: var(--sl-color-text);
+  border-radius: 0.25rem;
+  cursor: pointer;
+  font-size: 0.75rem;
+  user-select: none;
+}
+
+.dl-pad-btn:active {
+  background: var(--sl-color-accent);
+  color: var(--sl-color-black);
+}
+
+.dl-pad-up { grid-column: 2; grid-row: 1; }
+.dl-pad-left { grid-column: 1; grid-row: 2; }
+.dl-pad-right { grid-column: 3; grid-row: 2; }
+.dl-pad-down { grid-column: 2; grid-row: 3; }
+
+.dl-pad-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  justify-content: flex-end;
+}
+
+.dl-jogo-editor-col {
+  min-width: 0;
+}

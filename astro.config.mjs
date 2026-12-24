@@ -58,6 +58,7 @@ export default defineConfig({
             { slug: 'frameworks/liquido', label: 'Líquido (Framework Web)' },
             { slug: 'frameworks/delprops', label: 'DelProps (Configuração)' },
             { slug: 'frameworks/compiladores', label: 'Compilação para binário' },
+            { slug: 'frameworks/jogos', label: 'Jogos e Consoles (delegua-c-jogos)' },
             { slug: 'frameworks/ecossistema', label: 'Ecossistema e Ferramentas' },
           ],
         },

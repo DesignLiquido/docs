@@ -26,7 +26,7 @@ import { InterpretadorPrisma } from '@designliquido/delegua/interpretador/dialet
 import { InterpretadorTenda } from '@designliquido/delegua/interpretador/dialetos/tenda';
 import { DeleguaModulo, FuncaoPadrao } from '@designliquido/delegua/interpretador/estruturas';
 import { InformacaoElementoSintatico } from '@designliquido/delegua/informacao-elemento-sintatico';
-import type { Importar, Literal, SimboloInterface } from '@designliquido/delegua';
+import type { Importar, ImportarComoConstruto, Literal, SimboloInterface } from '@designliquido/delegua';
 import { ErroEmTempoDeExecucao } from '@designliquido/delegua/excecoes';
 
 import * as brasil from '@designliquido/delegua-brasil';
@@ -88,6 +88,14 @@ class InterpretadorNavegador extends Interpretador {
     }
 
     return modulo;
+  }
+
+  override async visitarExpressaoImportar(expressao: ImportarComoConstruto): Promise<DeleguaModulo> {
+    const caminhoResolvido = expressao.caminho as Literal;
+    if (String(caminhoResolvido.valor) === 'testes') {
+      return super.visitarExpressaoImportar(expressao);
+    }
+    return this.logicaComumImportar(caminhoResolvido, expressao.linha);
   }
 }
 
