@@ -1,7 +1,20 @@
 import type { LinguagemPlayground, ResultadoExecucao } from './types';
 
-if (typeof globalThis !== 'undefined' && typeof (globalThis as Record<string, unknown>).global === 'undefined') {
-  (globalThis as Record<string, unknown>).global = globalThis;
+if (typeof globalThis !== 'undefined') {
+  const g = globalThis as Record<string, unknown>;
+  if (typeof g.global === 'undefined') {
+    g.global = globalThis;
+  }
+  if (typeof g.process === 'undefined') {
+    g.process = {
+      env: {},
+      platform: 'browser',
+      version: '',
+      versions: {},
+      nextTick: (fn: (...args: unknown[]) => void, ...args: unknown[]) =>
+        Promise.resolve().then(() => fn(...args)),
+    };
+  }
 }
 
 export type {
